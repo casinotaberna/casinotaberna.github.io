@@ -458,11 +458,61 @@ html[lang="en"] .horario tr.hoy th::after { content: " · today"; }
 }
 
 /* =========================================================
-   Desde 1024 px: columna de etiqueta a la izquierda
+   Desde 1024 px (opción C): franjas a todo lo ancho,
+   contenido más ancho y fotos de borde a borde
    ========================================================= */
 @media (min-width: 1024px) {
-  .seccion { grid-template-columns: 13.75rem minmax(0, 1fr); gap: 2.5rem; }
+  :root {
+    --ancho: 76rem;                                            /* 1216 px */
+    --lado: max(3rem, calc((100vw - var(--ancho)) / 2));       /* margen lateral de cada franja */
+  }
+  .menu__in, .pie__in, .pie__legal { padding-inline: var(--lado); max-width: none; }
+
+  /* Cada sección ocupa todo el ancho; el contenido se centra con --lado */
+  .seccion { max-width: none; padding-inline: var(--lado); grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .etiqueta { margin-bottom: 1.25rem; }
+  .seccion h2 { font-size: clamp(2.75rem, 1.6rem + 2.2vw, 3.75rem); line-height: 1.08; }
+  .seccion p { max-width: 68ch; }
+
+  /* La casa: texto a la izquierda y foto de la sala a la derecha */
+  #la-casa > .aparece { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); column-gap: 4.5rem; align-items: start; }
+  #la-casa > .aparece > * { grid-column: 1; }
+  #la-casa .foto-sala { grid-column: 2; grid-row: 1 / span 6; margin-top: 0; }
+
+  /* Platos: franja oscura y fotos de borde a borde, 6 por fila */
+  #platos { background: var(--tinta); color: var(--cal); padding-bottom: 0; }
+  #platos .etiqueta, #platos h2 { color: #fff; }
+  #platos p, #platos .nota-fuente { color: #cfc6b8; }
+  #platos .platos li { border-color: rgba(255, 255, 255, .25); color: #f3ede2; }
+  #platos .galeria { margin: 3.5rem calc(-1 * var(--lado)) 0; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; }
+  #platos .galeria figure { position: relative; }
+  #platos .galeria img { aspect-ratio: 1 / 1; }
+  /* El pie de cada foto va encima de ella, abajo, sobre un degradado oscuro */
+  #platos .galeria figcaption {
+    position: absolute; left: 0; right: 0; bottom: 0; margin: 0; pointer-events: none;
+    padding: 2.5rem .875rem .75rem; color: #fff;
+    background: linear-gradient(to top, rgba(0, 0, 0, .7), transparent);
+  }
+
+  /* Opiniones: la nota grande a la izquierda y las opiniones en dos columnas */
+  #opiniones > .aparece { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); column-gap: 4.5rem; align-items: start; }
+  #opiniones .nota { flex-direction: column; align-items: flex-start; gap: .5rem; }
+  #opiniones .enlace-flecha { grid-column: 2; }
   .opiniones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  /* Horario: tabla y botones a la izquierda, mapa a la derecha */
+  #horario > .aparece { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 4.5rem; align-items: stretch; }
+  #horario > .aparece > * { grid-column: 1; }
+  #horario .mapa { grid-column: 2; grid-row: 1 / span 6; margin-top: 0; display: flex; flex-direction: column; }
+  #horario .mapa__aviso { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+  #horario .mapa iframe { flex: 1; height: auto; min-height: 23.75rem; }
+
+  /* Página de la carta, más ancha */
+  .carta-pagina { max-width: none; padding-inline: var(--lado); }
+}
+/* Entre 1024 y 1279 px, 4 fotos por fila para que el pie no tape la foto */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  #platos .galeria { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
 @media (prefers-reduced-motion: reduce) {
