@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Seguridad. GitHub Pages no deja poner cabeceras, así que van aquí.
+       CSP: solo se cargan archivos de esta web; el único sitio de fuera es el mapa de OpenStreetMap.
+       Si se añade algo externo (fuentes, analítica, vídeo...), hay que permitirlo en esta línea. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://www.openstreetmap.org; media-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <title>Casino Taberna · Restaurante en C. Cánovas del Castillo, Écija · 652 03 45 95</title>
+  <meta name="description" content="Casino Taberna, restaurante en C. Cánovas del Castillo 1, Écija (Sevilla). Ostras, gamba blanca, alcachofas y cocina de producto. Reservas: 652 03 45 95.">
+  <!-- Demo: que Google no la indexe hasta publicarla en el dominio real -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f7f3ea">
+
+  <!-- Open Graph (al publicar, cambiar a rutas absolutas con el dominio) -->
+  <meta property="og:type" content="restaurant">
+  <meta property="og:title" content="Casino Taberna · Écija">
+  <meta property="og:description" content="Ostras, gamba blanca y alcachofas, en el centro de Écija. Reservas: 652 03 45 95.">
+  <!-- Con dominio propio, cambiar esta dirección por la del dominio -->
+  <meta property="og:url" content="https://danielcastromartin.github.io/casino-taberna/">
+  <meta property="og:image" content="https://danielcastromartin.github.io/casino-taberna/assets/img/compartir.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Casino Taberna, en el centro de Écija">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:locale" content="es_ES">
+
+  <link rel="icon" href="assets/img/icono.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="alternate" hreflang="es" href="index.html">
+  <link rel="alternate" hreflang="en" href="en.html">
+  <link rel="stylesheet" href="assets/css/styles.css">
+
+  <!-- Datos para Google (ficha de restaurante). Solo datos comprobados en su ficha de Google Maps. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Casino Taberna",
+    "image": "https://danielcastromartin.github.io/casino-taberna/assets/img/terraza.jpg",
+    "telephone": "+34652034595",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "C. Cánovas del Castillo, 1",
+      "postalCode": "41400",
+      "addressLocality": "Écija",
+      "addressRegion": "Sevilla",
+      "addressCountry": "ES"
+    },
+    "geo": { "@type": "GeoCoordinates", "latitude": 37.5396622, "longitude": -5.0794544 },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Wednesday", "Thursday", "Friday", "Saturday"], "opens": "13:00", "closes": "17:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Thursday", "Friday", "Saturday"], "opens": "21:00", "closes": "23:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "09:00", "closes": "17:00" }
+    ],
+    "acceptsReservations": true
+  }
+  </script>
+</head>
+<body>
+  <!-- Aviso de demo: quitar cuando el local apruebe la web -->
+  <p class="aviso-demo">Propuesta de web para Casino Taberna. No es la web oficial.</p>
+  <a class="saltar" href="#contenido">Ir al contenido</a>
+
+  <!-- ===== Portada ===== -->
+  <header class="portada" id="inicio">
+    <!-- Foto de fondo: la terraza real. Se acerca muy despacio (styles.css, .portada__foto). -->
+    <picture class="portada__foto">
+      <source type="image/webp" srcset="assets/img/terraza-800.webp 800w, assets/img/terraza.webp 1086w" sizes="100vw">
+      <img src="assets/img/terraza.jpg" srcset="assets/img/terraza-800.jpg 800w, assets/img/terraza.jpg 1086w" sizes="100vw" width="1086" height="842" fetchpriority="high" alt="Fachada blanca y albero de Casino Taberna con su terraza en la calle Cánovas del Castillo">
+    </picture>
+    <div class="marca">
+      <h1>Casino Taberna</h1>
+      <p>Ostras, gamba blanca y alcachofas, en el centro de Écija.</p>
+      <div class="sellos"><a class="sello" href="#opiniones"><span class="sello__estrella" aria-hidden="true">★</span> <b>4,8</b> en Google · 271 opiniones</a>
+        <a class="estado-portada" id="estado-portada" href="#horario" hidden><i aria-hidden="true"></i><span></span></a></div>
+      <div class="acciones">
+        <a class="btn" href="tel:+34652034595">Reservar · 652 03 45 95</a>
+        <!-- PENDIENTE: confirmar con el local que el 652 03 45 95 tiene WhatsApp -->
+        <a class="btn btn--linea" href="https://wa.me/34652034595?text=Hola%2C%20quer%C3%ADa%20reservar%20mesa%20en%20Casino%20Taberna.%20D%C3%ADa%3A%20%2C%20hora%3A%20%2C%20personas%3A%20" target="_blank" rel="noopener noreferrer"><svg class="ico-wa" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.6 7.6c.3-.6.9-.6 1.2 0l.8 1.8c.1.3 0 .6-.2.8l-.6.7a6.6 6.6 0 0 0 3.3 3.3l.7-.6c.2-.2.5-.3.8-.2l1.8.8c.6.3.6.9 0 1.2-.8.5-1.8.9-2.8.6a9.1 9.1 0 0 1-5.6-5.6c-.3-1 .1-2 .6-2.8Z" fill="currentColor"/></svg> Reservar por WhatsApp</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== Menú pegado arriba ===== -->
+  <nav class="menu" aria-label="Menú principal">
+    <div class="menu__in">
+      <a class="menu__nombre" href="#inicio">Casino Taberna</a>
+      <button class="menu__boton" type="button" aria-expanded="false" aria-controls="menu-lista"><span></span> Menú</button>
+      <ul id="menu-lista">
+        <li><a href="#la-casa">La casa</a></li>
+        <li><a href="#platos">Platos</a></li>
+        <li><a href="carta.html">Carta</a></li>
+        <li><a href="#opiniones">Opiniones</a></li>
+        <li><a href="#horario">Horario y reservas</a></li>
+        <li class="menu__idioma"><a href="en.html" hreflang="en" lang="en">English</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="contenido">
+
+    <!-- ===== La casa ===== -->
+    <section class="seccion" id="la-casa">
+      <p class="etiqueta">La casa</p>
+      <div class="aparece">
+        <h2>Cocina de producto en la calle Cánovas del Castillo</h2>
+        <p>Sala interior y terraza a la calle, frente al Palacio de Benamejí. Abrimos a mediodía de miércoles a domingo y por la noche de jueves a sábado.</p>
+        <p>Entrada y sala accesibles en silla de ruedas.</p>
+        <div class="datos">
+          <div><b>4,8</b><span>nota en Google</span></div>
+          <div><b>271</b><span>opiniones</span></div>
+          <div><b>Écija</b><span>Sevilla</span></div>
+        </div>
+        <figure class="foto-sala">
+          <picture>
+            <source type="image/webp" srcset="assets/img/sala-800.webp 800w, assets/img/sala.webp 1176w" sizes="(min-width: 1024px) 780px, 100vw">
+            <img src="assets/img/sala.jpg" srcset="assets/img/sala-800.jpg 800w, assets/img/sala.jpg 1176w" sizes="(min-width: 1024px) 780px, 100vw" width="1176" height="864" loading="lazy" decoding="async" alt="Sala de Casino Taberna vista tras una barandilla de forja: mesas de madera, sillas granates y grises y papel pintado de hojas">
+          </picture>
+          <figcaption>La sala.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="panel panel--ostras">
+      <picture>
+        <source type="image/webp" srcset="assets/img/ostras-400.webp 400w, assets/img/ostras-800.webp 800w, assets/img/ostras.webp 1600w" sizes="100vw">
+        <img src="assets/img/ostras.jpg" srcset="assets/img/ostras-400.jpg 400w, assets/img/ostras-800.jpg 800w, assets/img/ostras.jpg 1600w" sizes="100vw" width="1600" height="2133" loading="lazy" decoding="async" alt="Ostras y cañaíllas sobre hielo con limón">
+      </picture>
+    </div>
+
+    <!-- ===== Platos ===== -->
+    <section class="seccion" id="platos">
+      <p class="etiqueta">Platos</p>
+      <div class="aparece">
+        <h2>Lo que más se pide</h2>
+        <p>Los platos que más nombran los clientes en sus opiniones:</p>
+        <ul class="platos">
+          <li>Ostras</li>
+          <li>Gamba blanca</li>
+          <li>Zamburiñas</li>
+          <li>Flores de alcachofa</li>
+          <li>Atún rojo con tomate frito</li>
+          <li>Papas aliñadas</li>
+          <li>Acedias de Isla Cristina</li>
+          <li>Ortiguillas</li>
+          <li>Gildas</li>
+          <li>Cordero</li>
+          <li>Riñones de cordero lechal</li>
+          <li>Pulpo</li>
+          <li>Postres</li>
+        </ul>
+        <p class="nota-fuente">Fuente: opiniones de clientes en Google.</p>
+
+        <p class="carta-aviso"><a class="btn" href="carta.html">Ver la carta completa</a></p>
+
+        <div class="galeria">
+          <figure>
+            <a class="ampliar" href="assets/img/carabineros.jpg" data-webp="assets/img/carabineros.webp" aria-label="Ampliar foto">
+            <picture>
+              <source type="image/webp" srcset="assets/img/carabineros-400.webp 400w, assets/img/carabineros-800.webp 800w, assets/img/carabineros.webp 1024w" sizes="(min-width: 1024px) 250px, (min-width: 768px) 30vw, 46vw">
+              <img src="assets/img/carabineros-800.jpg" srcset="assets/img/carabineros-400.jpg 400w, assets/img/carabineros-800.jpg 800w, assets/img/carabineros.jpg 1024w" sizes="(min-width: 1024px) 250px, (min-width: 768px) 30vw, 46vw" width="800" height="600" loading="lazy" decoding="async" alt="Plato de carabineros en una mesa junto a una reja con macetas">
+            </picture>
+            </a>
+            <figcaption>Carabineros.</figcaption>
+          </figure>
+          <figure>
+            <a class="ampliar" href="assets/img/coquinas.jpg" data-webp="assets/img/coquinas.webp" aria-label="Ampliar foto">
+            <picture>
+              <source type="image/webp" srcset="assets/img/coquinas-400.webp 400w, assets/img/coquinas-800.webp 800w, assets/img/coquinas.webp 1600w" sizes="(min-width: 1024px) 250px, (min-width: 768px) 30vw, 46vw">
+              <img src="assets/img/coquinas-800.jpg" srcset="assets/img/coquinas-400.jpg 400w, assets/img/coquinas-800.jpg 800w, assets/img/coquinas.jpg 1600w" sizes="(min-width: 1024px) 250px, (min-width: 768px) 30vw, 46vw" width="800" height="1067" loading="lazy" decoding="async" alt="Fuente de coquinas al ajillo con limón">
+            </picture>
+            </a>
+            <figcaption>Coquinas al ajillo con limón. Foto: Juan Pablo Baldivieso Achá.</figcaption>
+          </figure>
+          <figure>
+            <a class="ampliar" href="assets/img/zamburinas.jpg" data-webp="assets/img/zamburinas.webp" aria-label="Ampliar foto">
+            <picture>
+              <source type="image/webp" srcset="assets/img/zamburinas-400.webp 400w, assets/img/zamburinas-800.webp 800w, assets/img/zamburinas.webp 1086w" sizes="(min-width: 1024px) 250px, (min-width: 768px) 30vw, 46vw">
+              <img src="assets/img/zamburinas-800.jpg" srcset="assets/img/zamburinas-400.jpg 400w, assets/img/zamburinas-800.jpg 800w, assets/img/zamburinas.jpg 1086w" sizes="(min-width: 1024px) 250px, (min-width: 768px) 30vw, 46vw" width="800" height="1067" loading="lazy" decoding="async" alt="Zamburiñas en su concha con limón">
+            </picture>
+            </a>
+            <figcaption>Zamburiñas. Foto: Francisco Gutiérrez.</figcaption>
+          </figure>
+          <figure>
+            <a class="ampliar" href="assets/img/gambas-rojas.jpg" data-webp="assets/img/gambas-rojas.webp" aria-label="Ampliar foto">
+            <picture>
+              <source type="image/webp" srcset="assets/img/gambas-rojas-400.webp 400w, assets/img/gambas-rojas-800.webp 800w, assets/img/gambas-rojas.webp 1600w" sizes="(min-width: 1024px) 250px, (min-width: 768px) 30vw, 46vw">
+              <img src="assets/img/gambas-rojas-800.jpg" srcset="assets/img/gambas-rojas-400.jpg 400w, assets/img/gambas-rojas-800.jpg 800w, assets/img/gambas-rojas.jpg 1600w" sizes="(min-width: 1024px) 250px, (min-width: 768px) 30vw, 46vw" width="800" height="600" loading="lazy" decoding="async" alt="Fuente de gambas rojas a la plancha">
+            </picture>
+            </a>
+            <figcaption>Gambas rojas. Foto: Juan Travel.</figcaption>
+          </figure>
+          <figure>
+            <a class="ampliar" href="assets/img/ostras.jpg" data-webp="assets/img/ostras.webp" aria-label="Ampliar foto">
+            <picture>
+              <source type="image/webp" srcset="assets/img/ostras-400.webp 400w, assets/img/ostras-800.webp 800w, assets/img/ostras.webp 1600w" sizes="(min-width: 1024px) 250px, (min-width: 768px) 30vw, 46vw">
+              <img src="assets/img/ostras-800.jpg" srcset="assets/img/ostras-400.jpg 400w, assets/img/ostras-800.jpg 800w, assets/img/ostras.jpg 1600w" sizes="(min-width: 1024px) 250px, (min-width: 768px) 30vw, 46vw" width="800" height="1067" loading="lazy" decoding="async" alt="Ostras y cañaíllas sobre hielo con limón">
+            </picture>
+            </a>
+            <figcaption>Ostras y cañaíllas.</figcaption>
+          </figure>
+          <figure>
+            <a class="ampliar" href="assets/img/postres.jpg" data-webp="assets/img/postres.webp" aria-label="Ampliar foto">
+            <picture>
+              <source type="image/webp" srcset="assets/img/postres-400.webp 400w, assets/img/postres-800.webp 800w, assets/img/postres.webp 1086w" sizes="(min-width: 1024px) 250px, (min-width: 768px) 30vw, 46vw">
+              <img src="assets/img/postres-800.jpg" srcset="assets/img/postres-400.jpg 400w, assets/img/postres-800.jpg 800w, assets/img/postres.jpg 1086w" sizes="(min-width: 1024px) 250px, (min-width: 768px) 30vw, 46vw" width="800" height="1067" loading="lazy" decoding="async" alt="Dos postres con helado y caramelo">
+            </picture>
+            </a>
+            <figcaption>Postres. Foto: Francisco Gutiérrez.</figcaption>
+          </figure>
+          <figure>
+            <a class="ampliar" href="assets/img/pulpo.jpg" data-webp="assets/img/pulpo.webp" aria-label="Ampliar foto">
+            <picture>
+              <source type="image/webp" srcset="assets/img/pulpo-400.webp 400w, assets/img/pulpo-800.webp 800w, assets/img/pulpo.webp 1600w" sizes="(min-width: 1024px) 250px, (min-width: 768px) 30vw, 46vw">
+              <img src="assets/img/pulpo-800.jpg" srcset="assets/img/pulpo-400.jpg 400w, assets/img/pulpo-800.jpg 800w, assets/img/pulpo.jpg 1600w" sizes="(min-width: 1024px) 250px, (min-width: 768px) 30vw, 46vw" width="800" height="1424" loading="lazy" decoding="async" alt="Pulpo a la brasa con ensalada">
+            </picture>
+            </a>
+            <figcaption>Pulpo a la brasa. Foto: Jose Morell Toro.</figcaption>
+          </figure>
+          <figure>
+            <a class="ampliar" href="assets/img/atun-rojo.jpg" data-webp="assets/img/atun-rojo.webp" aria-label="Ampliar foto">
+            <picture>
+              <source type="image/webp" srcset="assets/img/atun-rojo-400.webp 400w, assets/img/atun-rojo-800.webp 800w, assets/img/atun-rojo.webp 1024w" sizes="(min-width: 1024px) 250px, (min-width: 768px) 30vw, 46vw">
+              <img src="assets/img/atun-rojo-800.jpg" srcset="assets/img/atun-rojo-400.jpg 400w, assets/img/atun-rojo-800.jpg 800w, assets/img/atun-rojo.jpg 1024w" sizes="(min-width: 1024px) 250px, (min-width: 768px) 30vw, 46vw" width="800" height="524" loading="lazy" decoding="async" alt="Atún rojo en láminas sobre tomate frito">
+            </picture>
+            </a>
+            <figcaption>Atún rojo con tomate. Foto: Manuel Reyes Calderon.</figcaption>
+          </figure>
+          <figure>
+            <a class="ampliar" href="assets/img/gambas-ajillo.jpg" data-webp="assets/img/gambas-ajillo.webp" aria-label="Ampliar foto">
+            <picture>
+              <source type="image/webp" srcset="assets/img/gambas-ajillo-400.webp 400w, assets/img/gambas-ajillo-800.webp 800w, assets/img/gambas-ajillo.webp 1600w" sizes="(min-width: 1024px) 250px, (min-width: 768px) 30vw, 46vw">
+              <img src="assets/img/gambas-ajillo-800.jpg" srcset="assets/img/gambas-ajillo-400.jpg 400w, assets/img/gambas-ajillo-800.jpg 800w, assets/img/gambas-ajillo.jpg 1600w" sizes="(min-width: 1024px) 250px, (min-width: 768px) 30vw, 46vw" width="800" height="1067" loading="lazy" decoding="async" alt="Cazuela de barro con gambas al ajillo">
+            </picture>
+            </a>
+            <figcaption>Gambas al ajillo. Foto: Juan José Romero.</figcaption>
+          </figure>
+          <figure>
+            <a class="ampliar" href="assets/img/tomate-ventresca.jpg" data-webp="assets/img/tomate-ventresca.webp" aria-label="Ampliar foto">
+            <picture>
+              <source type="image/webp" srcset="assets/img/tomate-ventresca-400.webp 400w, assets/img/tomate-ventresca-800.webp 800w, assets/img/tomate-ventresca.webp 1600w" sizes="(min-width: 1024px) 250px, (min-width: 768px) 30vw, 46vw">
+              <img src="assets/img/tomate-ventresca-800.jpg" srcset="assets/img/tomate-ventresca-400.jpg 400w, assets/img/tomate-ventresca-800.jpg 800w, assets/img/tomate-ventresca.jpg 1600w" sizes="(min-width: 1024px) 250px, (min-width: 768px) 30vw, 46vw" width="800" height="1424" loading="lazy" decoding="async" alt="Tomate en rodajas con ventresca de atún">
+            </picture>
+            </a>
+            <figcaption>Tomate con ventresca. Foto: Jose Morell Toro.</figcaption>
+          </figure>
+          <figure>
+            <a class="ampliar" href="assets/img/acedias.jpg" data-webp="assets/img/acedias.webp" aria-label="Ampliar foto">
+            <picture>
+              <source type="image/webp" srcset="assets/img/acedias-400.webp 400w, assets/img/acedias-800.webp 800w, assets/img/acedias.webp 1600w" sizes="(min-width: 1024px) 250px, (min-width: 768px) 30vw, 46vw">
+              <img src="assets/img/acedias-800.jpg" srcset="assets/img/acedias-400.jpg 400w, assets/img/acedias-800.jpg 800w, assets/img/acedias.jpg 1600w" sizes="(min-width: 1024px) 250px, (min-width: 768px) 30vw, 46vw" width="800" height="600" loading="lazy" decoding="async" alt="Acedías fritas con limón">
+            </picture>
+            </a>
+            <figcaption>Acedías de Isla Cristina. Foto: Antonio González Pérez.</figcaption>
+          </figure>
+          <figure>
+            <a class="ampliar" href="assets/img/torrija.jpg" data-webp="assets/img/torrija.webp" aria-label="Ampliar foto">
+            <picture>
+              <source type="image/webp" srcset="assets/img/torrija-400.webp 400w, assets/img/torrija-800.webp 800w, assets/img/torrija.webp 1600w" sizes="(min-width: 1024px) 250px, (min-width: 768px) 30vw, 46vw">
+              <img src="assets/img/torrija-800.jpg" srcset="assets/img/torrija-400.jpg 400w, assets/img/torrija-800.jpg 800w, assets/img/torrija.jpg 1600w" sizes="(min-width: 1024px) 250px, (min-width: 768px) 30vw, 46vw" width="800" height="1067" loading="lazy" decoding="async" alt="Torrija caramelizada con helado">
+            </picture>
+            </a>
+            <figcaption>Torrija con helado. Foto: Juan Travel.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <div class="panel panel--gambas">
+      <picture>
+        <source type="image/webp" srcset="assets/img/gambas-rojas-400.webp 400w, assets/img/gambas-rojas-800.webp 800w, assets/img/gambas-rojas.webp 1600w" sizes="100vw">
+        <img src="assets/img/gambas-rojas.jpg" srcset="assets/img/gambas-rojas-400.jpg 400w, assets/img/gambas-rojas-800.jpg 800w, assets/img/gambas-rojas.jpg 1600w" sizes="100vw" width="1600" height="1200" loading="lazy" decoding="async" alt="Gambas rojas a la plancha">
+      </picture>
+    </div>
+
+    <!-- ===== Opiniones (texto original de Google, sin retocar) ===== -->
+    <section class="seccion" id="opiniones">
+      <p class="etiqueta">Opiniones</p>
+      <div class="aparece">
+        <div class="nota"><b>4,8</b><span>de 5 · 271 opiniones en Google</span></div>
+        <div class="opiniones">
+          <article class="opinion">
+            <div class="estrellas" aria-label="5 estrellas">★★★★★</div>
+            <blockquote>“Un sitio para repetir! El servicio excepcional: atentos , simpáticos, cariñosos…fresquito , muy agradable en decoración. La comida calidad perfecta , tienen una gamba blanca , zamburiñas y unas ostras escandalosamente ricas , ortiguillas, gildas , pollo delicioso .. En fin , ojalá y muchos sitios aprendieran ese equilibrio calidad y precio.”</blockquote>
+            <cite>Remedios Sáez · Google</cite>
+          </article>
+          <article class="opinion">
+            <div class="estrellas" aria-label="5 estrellas">★★★★★</div>
+            <blockquote>“Ambiente, acogedor y mejor servicio. Llegamos muy tarde y no nos pusieron ningún problema por atendernos. El taran Telo de atún rojo con tomate frito, más rico que hemos probado nunca. Las papas aliñadas un espectáculo y las alcachofas magníficas. Riquísimo el cordero y aún así tuvimos hueco para el postre. Un 10 repetiremos!!”</blockquote>
+            <cite>Francisco Gutiérrez · Google</cite>
+          </article>
+          <article class="opinion">
+            <div class="estrellas" aria-label="5 estrellas">★★★★★</div>
+            <blockquote>“Para empezar decir que habia oído bastantes críticas a la comida, no por la calidad si no por la cantidad. Efectivamente no ponen gran cantidad, ni falta que hace, la calidad de 10 y el servicio, al menos en mi caso de 10. Pedimos flores de alcachofa, acedias de isla Cristina y riñones de cordero lechal. Todo riquisimo. Los postres una delicia.”</blockquote>
+            <cite>Antonio González Pérez · Google</cite>
+          </article>
+          <article class="opinion">
+            <div class="estrellas" aria-label="5 estrellas">★★★★★</div>
+            <blockquote>“Un agradable sitio frente al Palacio Benameji . Comida de calidad,buena presentación y sobre todo la atencion del personal. Nos atendio un camarero, joven, muy educado y pendiente de que no nos faltara nada. Gracias”</blockquote>
+            <cite>Elena Pereyra · Google</cite>
+          </article>
+        </div>
+        <a class="enlace-flecha" href="https://www.google.com/maps/place/Casino+taberna/@37.5396622,-5.0794544,17z/data=!4m8!3m7!1s0xd12cbe9b3dfef39:0x3fcf279a9f866b44!8m2!3d37.5396622!4d-5.0794544!9m1!1b1!16s%2Fg%2F11gj74p8mr" target="_blank" rel="noopener noreferrer">Leer todas las opiniones en Google →</a>
+      </div>
+    </section>
+
+    <!-- ===== Horario y reservas ===== -->
+    <div class="bloque-alterno">
+      <section class="seccion" id="horario">
+        <p class="etiqueta">Horario y reservas</p>
+        <div class="aparece">
+          <h2>Reserva por teléfono o WhatsApp</h2>
+          <!-- data-dia: 0 domingo … 6 sábado. Lo usa main.js para marcar el día de hoy. -->
+          <table class="horario">
+            <caption class="saltar">Horario semanal</caption>
+            <tbody>
+              <tr data-dia="1"><th scope="row">Lunes</th><td>Cerrado</td></tr>
+              <tr data-dia="2"><th scope="row">Martes</th><td>Por confirmar</td></tr>
+              <tr data-dia="3"><th scope="row">Miércoles</th><td>13:00 – 17:00</td></tr>
+              <tr data-dia="4"><th scope="row">Jueves</th><td>13:00 – 17:00<br>21:00 – 23:00</td></tr>
+              <tr data-dia="5"><th scope="row">Viernes</th><td>13:00 – 17:00<br>21:00 – 23:00</td></tr>
+              <tr data-dia="6"><th scope="row">Sábado</th><td>13:00 – 17:00<br>21:00 – 23:00</td></tr>
+              <tr data-dia="0"><th scope="row">Domingo</th><td>9:00 – 17:00</td></tr>
+            </tbody>
+          </table>
+          <p class="estado" id="estado" hidden></p>
+
+          <div class="reserva-acciones">
+            <a class="btn" href="tel:+34652034595">Llamar · 652 03 45 95</a>
+            <a class="btn btn--linea" href="https://wa.me/34652034595?text=Hola%2C%20quer%C3%ADa%20reservar%20mesa%20en%20Casino%20Taberna.%20D%C3%ADa%3A%20%2C%20hora%3A%20%2C%20personas%3A%20" target="_blank" rel="noopener noreferrer"><svg class="ico-wa" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.6 7.6c.3-.6.9-.6 1.2 0l.8 1.8c.1.3 0 .6-.2.8l-.6.7a6.6 6.6 0 0 0 3.3 3.3l.7-.6c.2-.2.5-.3.8-.2l1.8.8c.6.3.6.9 0 1.2-.8.5-1.8.9-2.8.6a9.1 9.1 0 0 1-5.6-5.6c-.3-1 .1-2 .6-2.8Z" fill="currentColor"/></svg> Reservar por WhatsApp</a>
+            <a class="btn btn--linea" href="https://www.google.com/maps/dir/?api=1&amp;destination=37.5396622,-5.0794544" target="_blank" rel="noopener noreferrer">Cómo llegar</a>
+          </div>
+
+          <address class="direccion">
+            <strong>C. Cánovas del Castillo, 1</strong><br>
+            41400 Écija, Sevilla
+          </address>
+
+          <!-- Mapa: no se carga nada de fuera hasta que el visitante pulsa el botón -->
+          <div class="mapa" id="mapa">
+            <div class="mapa__aviso">
+              <span class="mapa__pin" aria-hidden="true"></span>
+              <p><strong>Dónde estamos</strong><br>En pleno centro de Écija, en la calle Cánovas del Castillo.</p>
+              <a class="btn btn--linea mapa__cargar" href="https://www.openstreetmap.org/?mlat=37.5396622&amp;mlon=-5.0794544#map=18/37.5396622/-5.0794544" target="_blank" rel="noopener noreferrer" data-embed="https://www.openstreetmap.org/export/embed.html?bbox=-5.0845%2C37.5376%2C-5.0744%2C37.5418&amp;layer=mapnik&amp;marker=37.5396622%2C-5.0794544">Ver el mapa</a>
+              <p class="mapa__nota">El mapa es de OpenStreetMap y se carga al pulsar.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ===== Pie ===== -->
+  <footer class="pie">
+    <div class="pie__in">
+      <div>
+        <p class="nombre">Casino Taberna</p>
+        <p>C. Cánovas del Castillo, 1<br>41400 Écija, Sevilla</p>
+      </div>
+      <div>
+        <h3>Reservas</h3>
+        <p><a href="tel:+34652034595">652 03 45 95</a></p>
+        <p><a href="https://wa.me/34652034595?text=Hola%2C%20quer%C3%ADa%20reservar%20mesa%20en%20Casino%20Taberna.%20D%C3%ADa%3A%20%2C%20hora%3A%20%2C%20personas%3A%20" target="_blank" rel="noopener noreferrer">Reservar por WhatsApp</a></p>
+      </div>
+      <div>
+        <h3>Horario</h3>
+        <ul>
+          <li>Mié. a dom., mediodía</li>
+          <li>Jue. a sáb., también noche</li>
+          <li>Lunes cerrado</li>
+        </ul>
+      </div>
+    </div>
+    <div class="pie__legal">
+      <span>© <span id="anio">2026</span> Casino Taberna</span>
+      <a href="legal.html#aviso-legal">Aviso legal</a>
+      <a href="legal.html#privacidad">Privacidad</a>
+      <a href="legal.html#cookies">Cookies</a>
+      <span>Fotos de platos: propietario y clientes en Google Maps.</span>
+    </div>
+  </footer>
+
+  <!-- Visor de fotos ampliadas (lo controla main.js) -->
+  <dialog class="visor" aria-label="Foto ampliada">
+    <button class="visor__cerrar" type="button" aria-label="Cerrar">×</button>
+    <button class="visor__flecha visor__flecha--ant" type="button" aria-label="Foto anterior">‹</button>
+    <figure class="visor__marco">
+      <picture><source type="image/webp" srcset=""><img src="" alt="" decoding="async"></picture>
+      <figcaption></figcaption>
+    </figure>
+    <button class="visor__flecha visor__flecha--sig" type="button" aria-label="Foto siguiente">›</button>
+    <p class="visor__cuenta" aria-live="polite"></p>
+  </dialog>
+
+  <!-- Reservar siempre a mano al bajar: en móvil, Llamar + WhatsApp; en escritorio, solo WhatsApp -->
+  <div class="llamar-fijo">
+    <a class="btn llamar-fijo__tel" href="tel:+34652034595" aria-label="Llamar para reservar al 652 03 45 95">Llamar</a>
+    <a class="btn btn--wa" href="https://wa.me/34652034595?text=Hola%2C%20quer%C3%ADa%20reservar%20mesa%20en%20Casino%20Taberna.%20D%C3%ADa%3A%20%2C%20hora%3A%20%2C%20personas%3A%20" target="_blank" rel="noopener noreferrer" aria-label="Reservar por WhatsApp"><svg class="ico-wa" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.6 7.6c.3-.6.9-.6 1.2 0l.8 1.8c.1.3 0 .6-.2.8l-.6.7a6.6 6.6 0 0 0 3.3 3.3l.7-.6c.2-.2.5-.3.8-.2l1.8.8c.6.3.6.9 0 1.2-.8.5-1.8.9-2.8.6a9.1 9.1 0 0 1-5.6-5.6c-.3-1 .1-2 .6-2.8Z" fill="currentColor"/></svg> <span class="wa-largo">Reservar por WhatsApp</span><span class="wa-corto">Reservar</span></a>
+  </div>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,476 @@
+/* =========================================================
+   Casino Taberna · Écija — hoja de estilos
+   Dirección visual B "Albero y cal": fondo cal, acento albero.
+   Escrita para móvil primero: lo de fuera de las @media es el móvil;
+   desde 768 px se pasa a varias columnas y desde 1024 px, al diseño ancho.
+   Para cambiar colores o tamaños, toca solo las variables de :root.
+   ========================================================= */
+
+/* Fuentes alojadas en la propia web (sin llamadas a Google) */
+@font-face {
+  font-family: "Libre Caslon Display";
+  src: url("../fonts/caslon-display.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Libre Franklin";
+  src: url("../fonts/libre-franklin.woff2") format("woff2");
+  font-weight: 300 800; /* fuente variable: un archivo para todos los pesos */
+  font-display: swap;
+}
+
+:root {
+  /* Colores */
+  --cal: #f7f3ea;          /* fondo principal */
+  --cal-2: #efe8da;        /* fondo de bloques alternos */
+  --tinta: #2b2622;        /* texto principal */
+  --tinta-suave: #6b6259;  /* texto secundario */
+  --albero: #c98a1b;       /* acento (fachada) */
+  --albero-osc: #a66f10;   /* acento al pasar el ratón */
+  --verde: #4f8a3c;        /* "abierto ahora" */
+  --linea: rgba(43, 38, 34, .14);
+
+  /* Tipografía */
+  --f-titulo: "Libre Caslon Display", Georgia, serif;
+  --f-texto: "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
+  --t-mini: .8125rem;                              /* 13 px: etiquetas y pies de foto */
+  --t-peq: .9375rem;                               /* 15 px */
+  --t-base: clamp(1rem, .96rem + .2vw, 1.0625rem); /* 16 px en móvil, 17 px en PC */
+
+  /* Medidas */
+  --ancho: 65rem;                       /* 1040 px */
+  --margen: clamp(1rem, 4vw, 1.5rem);   /* margen lateral */
+  --sep: clamp(4rem, 10vw, 7.5rem);     /* espacio entre secciones */
+  --tactil: 2.75rem;                    /* 44 px: área táctil mínima */
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 4rem; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  background: var(--cal);
+  color: var(--tinta);
+  font: 300 var(--t-base)/1.75 var(--f-texto);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip; /* red de seguridad: nada puede crear scroll lateral */
+}
+img, svg, iframe { display: block; max-width: 100%; }
+img { height: auto; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--albero); outline-offset: 3px; }
+
+.saltar { position: absolute; left: -9999px; }
+.saltar:focus {
+  left: .75rem; top: .75rem; z-index: 50;
+  display: inline-flex; align-items: center; min-height: var(--tactil);
+  background: var(--tinta); color: var(--cal); padding: 0 1rem;
+}
+
+/* ---------- Portada ---------- */
+.portada {
+  position: relative;
+  height: 100svh;
+  min-height: 37.5rem;
+  overflow: hidden;
+  background: #3a3026;
+}
+/* Foto de fondo: se acerca muy despacio, ida y vuelta. Solo anima transform. */
+.portada__foto, .portada__foto img {
+  position: absolute; inset: 0; z-index: 0;
+  width: 100%; height: 100%;
+}
+.portada__foto img {
+  object-fit: cover;
+  object-position: 30% center;
+  transform-origin: 30% 55%;
+  animation: acercar 24s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes acercar {
+  from { transform: scale(1); }
+  to   { transform: scale(1.09); }
+}
+.portada::after { /* capa oscura suave para que se lea el texto */
+  content: "";
+  position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(to top, rgba(20, 15, 10, .45), transparent 55%);
+}
+.marca {
+  position: absolute; z-index: 2;
+  left: var(--margen); right: var(--margen); bottom: var(--margen);
+  max-width: 33.75rem;
+  background: var(--cal);
+  padding: clamp(1.375rem, 3vw, 2.125rem) clamp(1.375rem, 3vw, 2.375rem);
+}
+.marca h1 {
+  font: 400 clamp(2.5rem, 1.9rem + 3vw, 4.25rem)/1 var(--f-titulo);
+  letter-spacing: -.01em;
+}
+.marca p { margin-top: .75rem; font-size: 1rem; line-height: 1.5; color: var(--tinta-suave); }
+
+/* Sello con la nota de Google y "abierto ahora" */
+.sellos { margin-top: .875rem; display: flex; flex-wrap: wrap; gap: .5rem; }
+.sello, .estado-portada {
+  display: inline-flex; align-items: center; gap: .4rem;
+  min-height: var(--tactil); padding: 0 .75rem;
+  border: 1px solid var(--linea);
+  font-size: .875rem; color: var(--tinta-suave); text-decoration: none;
+}
+.sello b { font-weight: 800; color: var(--tinta); }
+.sello__estrella { color: var(--albero); font-size: var(--t-peq); }
+.estado-portada { gap: .5rem; font-weight: 600; color: var(--tinta); }
+.estado-portada[hidden] { display: none; }
+.estado-portada i { width: .5rem; height: .5rem; border-radius: 50%; background: var(--tinta-suave); }
+.estado-portada.abierto i { background: var(--verde); box-shadow: 0 0 0 3px rgba(79, 138, 60, .18); }
+.sello:hover, .estado-portada:hover { border-color: var(--albero); }
+
+.marca .acciones { margin-top: 1.25rem; display: flex; flex-wrap: wrap; gap: .625rem; }
+.marca .acciones .btn { flex: 1 1 auto; }
+
+/* ---------- Botones ----------
+   Sin transiciones de color: el cambio al pasar el ratón es inmediato
+   y así solo se animan transform y opacity en toda la web. */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  min-height: 2.875rem;
+  padding: .75rem 1.25rem;
+  background: var(--albero);
+  color: var(--tinta);
+  font: 800 var(--t-mini)/1 var(--f-texto);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 2px solid var(--albero);
+}
+.btn:hover { background: var(--albero-osc); border-color: var(--albero-osc); }
+.btn--linea { background: transparent; border-color: var(--tinta); }
+.btn--linea:hover { background: var(--tinta); border-color: var(--tinta); color: var(--cal); }
+.ico-wa { width: 1.125rem; height: 1.125rem; flex: none; }
+/* Botón fijo de WhatsApp: oscuro con el icono en verde WhatsApp */
+.btn--wa { background: var(--tinta); border-color: var(--tinta); color: var(--cal); }
+.btn--wa .ico-wa { color: #3ccf6e; }
+.btn--wa:hover { background: #000; border-color: #000; }
+
+/* Franja de demo (quitar con el aviso del HTML cuando el local apruebe la web) */
+.aviso-demo { background: var(--tinta); color: var(--cal); text-align: center; font-size: var(--t-mini); padding: .375rem var(--margen); }
+
+/* ---------- Menú pegado arriba ---------- */
+.menu {
+  position: sticky; top: 0; z-index: 20;
+  background: var(--cal);
+  border-bottom: 1px solid var(--linea);
+}
+.menu__in {
+  max-width: var(--ancho); margin: auto;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 var(--margen); min-height: 3.75rem;
+}
+.menu__nombre {
+  display: inline-flex; align-items: center; min-height: var(--tactil);
+  font: 400 1.375rem/1 var(--f-titulo); text-decoration: none;
+}
+/* Móvil: botón "Menú" y lista desplegable */
+.menu__boton {
+  display: inline-flex; align-items: center; gap: .5rem;
+  background: none; border: 0; font: 600 .875rem/1 var(--f-texto); color: var(--tinta);
+  min-height: var(--tactil); min-width: var(--tactil); padding: 0 .25rem; cursor: pointer;
+}
+.menu__boton span { width: 1.125rem; height: 2px; background: currentColor; position: relative; }
+.menu__boton span::before, .menu__boton span::after { content: ""; position: absolute; left: 0; width: 1.125rem; height: 2px; background: currentColor; }
+.menu__boton span::before { top: -6px; }
+.menu__boton span::after { top: 6px; }
+.menu ul {
+  list-style: none;
+  display: none; position: absolute; top: 100%; left: 0; right: 0;
+  flex-direction: column; background: var(--cal);
+  border-bottom: 1px solid var(--linea); padding: .25rem var(--margen) .75rem;
+}
+.menu.abierto ul { display: flex; }
+.menu ul a {
+  display: flex; align-items: center; min-height: var(--tactil);
+  padding: .5rem 0; border-bottom: 1px solid var(--linea);
+  text-decoration: none; font-size: .875rem; font-weight: 600; color: var(--tinta-suave);
+}
+.menu ul a:hover, .menu ul a.activo { color: var(--tinta); border-bottom-color: var(--albero); }
+.menu__idioma a { color: var(--albero-osc); }
+
+/* ---------- Secciones ---------- */
+.seccion {
+  max-width: var(--ancho); margin: auto;
+  padding: var(--sep) var(--margen);
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: .875rem;
+}
+.etiqueta {
+  font: 800 var(--t-mini)/1.4 var(--f-texto);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  padding-top: .625rem;
+}
+.etiqueta::after { content: ""; display: block; width: 2rem; height: 3px; background: var(--albero); margin-top: .75rem; }
+.seccion h2 { font: 400 clamp(1.875rem, 1.4rem + 2vw, 2.75rem)/1.15 var(--f-titulo); margin-bottom: 1.375rem; }
+.seccion p { color: var(--tinta-suave); max-width: 62ch; }
+.seccion p + p { margin-top: .875rem; }
+
+.datos { margin-top: 2.125rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--linea); }
+.datos div { padding: 1.125rem 1rem 0 0; }
+.datos b { display: block; font: 400 clamp(1.75rem, 1.5rem + 1vw, 2.125rem)/1.1 var(--f-titulo); color: var(--tinta); }
+.datos span { font-size: .875rem; color: var(--tinta-suave); }
+
+.foto-sala { margin-top: 2.5rem; }
+.foto-sala figcaption, .galeria figcaption { font-size: var(--t-mini); color: var(--tinta-suave); margin-top: .5rem; }
+
+/* ---------- Paneles de foto entre secciones ---------- */
+.panel {
+  position: relative; overflow: hidden;
+  height: 56svh; min-height: 18.75rem;
+  background: var(--cal-2);
+}
+/* La foto es un poco más alta que el panel para poder desplazarse al bajar */
+.panel img {
+  position: absolute; left: 0; top: -10%;
+  width: 100%; height: 120%;
+  object-fit: cover;
+}
+.panel--ostras img { object-position: center 50%; }
+.panel--gambas img { object-position: center 38%; }
+/* Paralaje suave con CSS, solo con transform. Donde no hay soporte, la foto queda quieta. */
+@supports (animation-timeline: view()) {
+  .panel img { animation: deriva linear both; animation-timeline: view(); }
+  @keyframes deriva { from { transform: translateY(-7%); } to { transform: translateY(7%); } }
+}
+
+/* ---------- Platos ---------- */
+.platos { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.625rem 0 .5rem; }
+.platos li { border: 1px solid var(--linea); padding: .4375rem .875rem; font-size: var(--t-peq); font-weight: 400; }
+.seccion .nota-fuente { font-size: var(--t-mini); }
+
+.pendiente {
+  margin-top: 1.75rem; padding: 1.125rem 1.25rem;
+  border: 1.5px dashed var(--albero);
+  background: rgba(201, 138, 27, .07);
+}
+.pendiente strong { font-weight: 800; font-size: var(--t-mini); letter-spacing: .14em; text-transform: uppercase; color: var(--albero-osc); }
+.pendiente p { margin-top: .375rem; font-size: var(--t-peq); }
+
+/* Aviso de la carta en la portada (la carta completa está en carta.html) */
+.carta-aviso { margin-top: 1.75rem; }
+
+/* ---------- Página de la carta (carta.html, en-carta.html) ---------- */
+.carta-pagina { max-width: var(--ancho); margin: auto; padding: clamp(2.5rem, 7vw, 4.5rem) var(--margen) var(--sep); }
+.carta-cabecera h1 { font: 400 clamp(2.5rem, 1.9rem + 3vw, 4rem)/1.05 var(--f-titulo); margin: 1.25rem 0 1rem; }
+.carta-cabecera p, .carta-cat > p, .carta-reserva p { color: var(--tinta-suave); max-width: 62ch; }
+.carta-cabecera p + p { margin-top: .75rem; }
+.carta-pagina .nota-fuente { font-size: var(--t-mini); }
+.carta-indice { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.75rem; }
+.carta-indice a {
+  display: inline-flex; align-items: center; min-height: var(--tactil); padding: 0 1rem;
+  border: 1px solid var(--linea); text-decoration: none; font-size: var(--t-peq); font-weight: 600; color: var(--tinta);
+}
+.carta-indice a:hover { border-color: var(--albero); }
+.carta-cat { padding-top: clamp(2.75rem, 6vw, 4.5rem); scroll-margin-top: 3.75rem; }
+.carta-cat h2 { font: 400 clamp(1.75rem, 1.4rem + 1.6vw, 2.375rem)/1.1 var(--f-titulo); padding-bottom: .75rem; border-bottom: 2px solid var(--albero); margin-bottom: .375rem; }
+.carta-cat > p { margin-top: 1rem; }
+.carta-lista { list-style: none; }
+.carta-lista li { padding: .6875rem 0; border-bottom: 1px dotted var(--linea); }
+.galeria.galeria--carta, .galeria.galeria--fuera { margin-top: 1.5rem; }
+.galeria.galeria--una { grid-template-columns: minmax(0, 1fr); max-width: 26rem; }
+.galeria--tres figure:first-child { grid-column: 1 / -1; }
+.galeria--tres figure:first-child img { aspect-ratio: 3 / 2; }
+.carta-reserva { margin-top: var(--sep); padding: clamp(1rem, 5vw, 3rem); background: var(--cal-2); scroll-margin-top: 3.75rem; }
+.carta-reserva h2 { font: 400 clamp(1.75rem, 1.4rem + 1.6vw, 2.375rem)/1.1 var(--f-titulo); margin-bottom: .5rem; }
+.carta-reserva .reserva-acciones { margin: 1.5rem 0 .75rem; }
+
+/* Galería: 2 columnas en móvil (miniaturas), 3 desde 768 px */
+.galeria { margin-top: 2.75rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .625rem; }
+.galeria img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; transition: transform .5s ease; }
+.ampliar { display: block; overflow: hidden; cursor: zoom-in; }
+@media (hover: hover) { .ampliar:hover img { transform: scale(1.04); } }
+
+/* ---------- Visor de fotos (móvil: flechas abajo) ---------- */
+.visor {
+  width: 100vw; height: 100dvh; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0;
+  background: #14100c; color: #e9e2d6;
+}
+.visor[open] { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto; align-items: center; }
+.visor::backdrop { background: rgba(20, 16, 12, .6); }
+.visor__marco { grid-column: 1 / -1; grid-row: 1; margin: 0; display: flex; flex-direction: column; align-items: center; gap: .75rem; min-width: 0; }
+.visor__marco img { max-width: 100%; max-height: calc(100dvh - 10.625rem); width: auto; height: auto; object-fit: contain; }
+.visor__marco figcaption { font-size: .875rem; color: #bfb5a6; text-align: center; padding: 0 .75rem; }
+.visor button {
+  background: none; border: 0; color: #fff; cursor: pointer;
+  font: 300 2.75rem/1 var(--f-texto); width: 3.5rem; height: 3.5rem; display: grid; place-items: center;
+}
+.visor button:hover { color: var(--albero); }
+.visor__flecha--ant { grid-column: 1; grid-row: 2; justify-self: center; margin-bottom: 1.125rem; }
+.visor__flecha--sig { grid-column: 2; grid-row: 2; justify-self: center; margin-bottom: 1.125rem; }
+.visor__cerrar { position: absolute; top: .625rem; right: .625rem; }
+.visor__cuenta { position: absolute; left: 1.125rem; top: 1.375rem; font-size: var(--t-mini); letter-spacing: .12em; color: #bfb5a6; }
+@keyframes visor-entra { from { opacity: 0; } to { opacity: 1; } }
+.visor[open] .visor__marco img { animation: visor-entra .25s ease; }
+
+/* ---------- Opiniones ---------- */
+.nota { display: flex; flex-wrap: wrap; align-items: baseline; gap: .875rem; margin-bottom: 1.875rem; }
+.nota b { font: 400 clamp(3.25rem, 2.8rem + 2vw, 4rem)/1 var(--f-titulo); }
+.nota span { color: var(--tinta-suave); font-size: var(--t-peq); }
+.nota-idioma { margin-top: .625rem; font-size: .875rem; color: var(--tinta-suave); }
+.opiniones { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.375rem; }
+.opinion { background: var(--cal-2); padding: 1.5rem 1.5rem 1.25rem; }
+.opinion .estrellas { color: var(--albero); letter-spacing: .15em; font-size: .875rem; }
+.opinion blockquote { margin: .625rem 0 .875rem; font-size: 1rem; line-height: 1.65; color: var(--tinta); overflow-wrap: anywhere; }
+.opinion cite { font-style: normal; font-size: var(--t-mini); color: var(--tinta-suave); }
+.enlace-flecha {
+  display: inline-flex; align-items: center; min-height: var(--tactil);
+  margin-top: 1.25rem; font-weight: 600; font-size: var(--t-peq); text-underline-offset: 4px;
+}
+
+/* ---------- Horario y reservas ---------- */
+.bloque-alterno { background: var(--cal-2); }
+.horario { width: 100%; max-width: 28.75rem; border-collapse: collapse; margin-top: .375rem; }
+.horario th, .horario td { text-align: left; padding: .6875rem 0; border-bottom: 1px solid var(--linea); font-size: 1rem; vertical-align: top; }
+.horario th { font-weight: 600; width: 42%; }
+.horario td { color: var(--tinta-suave); }
+.horario tr.hoy th, .horario tr.hoy td { color: var(--tinta); }
+.horario tr.hoy th::after { content: " · hoy"; color: var(--albero-osc); font-weight: 800; font-size: var(--t-mini); }
+html[lang="en"] .horario tr.hoy th::after { content: " · today"; }
+.estado { margin-top: 1rem; font-size: var(--t-peq); font-weight: 600; }
+.estado::before { content: ""; display: inline-block; width: .5625rem; height: .5625rem; border-radius: 50%; background: var(--tinta-suave); margin-right: .5rem; }
+.estado.abierto::before { background: var(--verde); }
+.reserva-acciones { margin-top: 1.875rem; display: flex; flex-wrap: wrap; gap: .75rem; }
+.reserva-acciones .btn { flex: 1 1 auto; }
+
+.direccion { margin-top: 1.75rem; font-style: normal; color: var(--tinta-suave); }
+.direccion strong { color: var(--tinta); font-weight: 600; }
+
+.mapa { margin-top: 2rem; }
+.mapa__aviso {
+  padding: 2.125rem clamp(1.25rem, 4vw, 1.75rem) 1.75rem;
+  border: 1px solid var(--linea);
+  background-color: var(--cal-2);
+  background-image:
+    repeating-linear-gradient(35deg, transparent 0 46px, rgba(43, 38, 34, .06) 46px 48px),
+    repeating-linear-gradient(-55deg, transparent 0 62px, rgba(43, 38, 34, .06) 62px 64px);
+}
+.mapa__pin { display: block; width: 1.125rem; height: 1.125rem; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--albero); margin-bottom: 1rem; }
+.mapa__aviso p { font-size: var(--t-peq); color: var(--tinta-suave); }
+.mapa__aviso strong { color: var(--tinta); font-size: 1.0625rem; }
+.mapa__cargar { margin-top: 1.125rem; }
+.mapa__aviso .mapa__nota { margin-top: .75rem; font-size: var(--t-mini); }
+.mapa iframe { width: 100%; height: clamp(18rem, 50vw, 23.75rem); border: 1px solid var(--linea); }
+.mapa__creditos { margin-top: .5rem; font-size: var(--t-mini); color: var(--tinta-suave); }
+
+/* ---------- Pie ---------- */
+.pie { background: var(--tinta); color: #d9d0c2; }
+.pie__in { max-width: var(--ancho); margin: auto; padding: 4rem var(--margen) 2.5rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.25rem; }
+.pie h3 { font: 800 var(--t-mini)/1.4 var(--f-texto); letter-spacing: .16em; text-transform: uppercase; color: #fff; margin-bottom: .875rem; }
+.pie .nombre { font: 400 1.875rem/1.1 var(--f-titulo); color: #fff; }
+.pie p, .pie li { font-size: var(--t-peq); }
+.pie ul { list-style: none; }
+.pie a { display: inline-flex; align-items: center; min-height: var(--tactil); text-underline-offset: 3px; }
+.pie__legal {
+  border-top: 1px solid rgba(255, 255, 255, .12); max-width: var(--ancho); margin: auto;
+  padding: 1.25rem var(--margen) 6rem; font-size: var(--t-mini); color: #a59b8d;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.375rem;
+}
+
+/* ---------- Botones fijos para reservar (aparecen al bajar) ---------- */
+.llamar-fijo {
+  position: fixed; z-index: 30; left: .75rem; right: .75rem; bottom: max(.75rem, env(safe-area-inset-bottom));
+  display: flex; gap: .5rem;
+  transform: translateY(160%); transition: transform .3s ease;
+}
+.llamar-fijo.visible { transform: none; }
+.llamar-fijo .btn { flex: 1 1 0; box-shadow: 0 6px 20px rgba(0, 0, 0, .25); }
+.llamar-fijo .llamar-fijo__tel { flex: 0 0 auto; }
+/* Texto del botón de WhatsApp: largo si cabe, corto en móviles estrechos */
+.wa-corto { display: none; }
+
+/* ---------- Animación suave de entrada (solo opacity y transform) ---------- */
+.aparece { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+.aparece.visible { opacity: 1; transform: none; }
+.menu__nombre { transition: opacity .3s; }
+
+/* ---------- Página legal ---------- */
+.legal { max-width: 47.5rem; margin: auto; padding: 3.75rem var(--margen) 6.25rem; }
+.legal h1 { font: 400 clamp(2.25rem, 1.8rem + 2vw, 2.75rem)/1.1 var(--f-titulo); margin-bottom: 1.875rem; }
+.legal h2 { font: 800 var(--t-mini)/1.4 var(--f-texto); letter-spacing: .16em; text-transform: uppercase; margin: 2.75rem 0 .75rem; }
+.legal p { color: var(--tinta-suave); }
+.legal p + p { margin-top: .875rem; }
+.volver { display: inline-flex; align-items: center; min-height: var(--tactil); font-weight: 600; text-underline-offset: 4px; }
+
+/* Móviles estrechos: botones más compactos para que quepan en una línea */
+@media (max-width: 399px) {
+  .btn { letter-spacing: .05em; padding-inline: .75rem; }
+}
+@media (max-width: 339px) {
+  .btn { letter-spacing: .02em; padding-inline: .5rem; gap: .375rem; }
+}
+/* En la barra fija del móvil, el botón de WhatsApp dice solo "Reservar" si no cabe el texto largo */
+@media (max-width: 429px) {
+  .llamar-fijo .wa-largo { display: none; }
+  .llamar-fijo .wa-corto { display: inline; }
+}
+
+/* =========================================================
+   Desde 768 px (tableta y PC): varias columnas
+   ========================================================= */
+@media (min-width: 768px) {
+  .portada { min-height: 35rem; }
+  .portada__foto img { object-position: center 40%; transform-origin: 60% 55%; }
+  .marca { left: clamp(1rem, 8vw, 7.5rem); right: auto; bottom: clamp(1.5rem, 8vh, 5rem); width: min(calc(100% - 2rem), 33.75rem); }
+  .marca .acciones .btn, .reserva-acciones .btn { flex: 0 0 auto; }
+
+  /* Menú en línea */
+  .menu__boton { display: none; }
+  .menu__nombre { opacity: 0; }
+  .menu.fijo .menu__nombre { opacity: 1; }
+  .menu ul {
+    display: flex; position: static; flex-direction: row; gap: clamp(1rem, 2.5vw, 1.875rem);
+    background: none; border: 0; padding: 0;
+  }
+  .menu ul a { min-height: 3.75rem; min-width: var(--tactil); justify-content: center; padding: 0; border-bottom: 2px solid transparent; }
+  .menu__idioma { padding-left: clamp(1rem, 2.5vw, 1.875rem); border-left: 1px solid var(--linea); }
+
+  .panel { height: 72svh; min-height: 23.75rem; }
+
+  .galeria { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.125rem; }
+  /* Carta: lista a la izquierda y fotos a la derecha */
+  .carta-cat__in { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 2.5rem; align-items: start; }
+  .carta-cat--sin-fotos .carta-cat__in { display: block; }
+  .carta-cat--sin-fotos .carta-lista { columns: 2; column-gap: 2.5rem; }
+  .carta-cat--sin-fotos li { break-inside: avoid; }
+  .galeria.galeria--carta { margin-top: .875rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .galeria.galeria--una { grid-template-columns: minmax(0, 1fr); }
+  .pie__in { grid-template-columns: 1.3fr 1fr 1fr; }
+
+  /* Visor: flechas a los lados */
+  .visor[open] { grid-template-columns: 4rem 1fr 4rem; grid-template-rows: 1fr; }
+  .visor__marco { grid-column: 2; }
+  .visor__marco img { max-height: calc(100dvh - 7.5rem); }
+  .visor__flecha--ant { grid-column: 1; grid-row: 1; margin-bottom: 0; }
+  .visor__flecha--sig { grid-column: 3; grid-row: 1; margin-bottom: 0; }
+
+  /* En PC solo el botón de WhatsApp, abajo a la derecha */
+  .llamar-fijo { left: auto; right: 1.5rem; bottom: 1.5rem; }
+  .llamar-fijo .btn { flex: none; }
+  .llamar-fijo__tel { display: none; }
+}
+
+/* =========================================================
+   Desde 1024 px: columna de etiqueta a la izquierda
+   ========================================================= */
+@media (min-width: 1024px) {
+  .seccion { grid-template-columns: 13.75rem minmax(0, 1fr); gap: 2.5rem; }
+  .opiniones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .aparece { opacity: 1; transform: none; transition: none; }
+  .panel img { animation: none; transform: none; }
+  .portada__foto img { animation: none; will-change: auto; }
+  .galeria img { transition: none; }
+  .ampliar:hover img { transform: none; }
+  .llamar-fijo { transition: none; }
+}

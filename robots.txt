@@ -1,0 +1,7 @@
+# Demo: no indexar hasta publicar en el dominio real.
+# Al publicar, cambiar por:
+#   User-agent: *
+#   Allow: /
+#   Sitemap: https://DOMINIO/sitemap.xml
+User-agent: *
+Disallow: /
