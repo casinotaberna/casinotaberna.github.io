@@ -153,7 +153,7 @@ a { color: inherit; }
 .btn--wa:hover { background: #000; border-color: #000; }
 
 /* Franja de demo (quitar con el aviso del HTML cuando el local apruebe la web) */
-.aviso-demo { background: var(--tinta); color: var(--cal); text-align: center; font-size: var(--t-mini); padding: .375rem var(--margen); }
+.aviso-demo { background: var(--tinta); color: var(--cal); text-align: center; font-size: var(--t-mini); line-height: 1.4; padding: .375rem var(--margen); }
 
 /* ---------- Menú pegado arriba ---------- */
 .menu {
